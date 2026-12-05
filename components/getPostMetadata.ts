@@ -25,9 +25,4 @@ const getPostMetadata = (): PostMetadata[] => {
   return posts;
 };
 
-export const formatDate = (d: string) => {
-  const t = new Date(d);
-  return isNaN(t.getTime()) ? "" : t.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
-};
-
 export default getPostMetadata;

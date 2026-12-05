@@ -2,7 +2,7 @@ import fs from "fs";
 import Link from "next/link";
 import Markdown from "markdown-to-jsx";
 import matter from "gray-matter";
-import getPostMetadata, { formatDate } from "../../../components/getPostMetadata";
+import getPostMetadata from "../../../components/getPostMetadata";
 import ReadingProgress from "../../../components/ReadingProgress";
 
 const getPostContent = (slug: string) => {
@@ -30,8 +30,6 @@ const PostPage = (props: { params: { slug: string } }) => {
       </Link>
       <header className="reveal mt-6 mb-10">
         <div className="flex flex-wrap items-center gap-2 text-sm text-white/45">
-          {meta && <time dateTime={meta.date}>{formatDate(meta.date)}</time>}
-          {meta && <span aria-hidden>·</span>}
           {meta && <span>{meta.minutes} min read</span>}
         </div>
         <h1 className="mt-3 text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl">{post.data.title}</h1>

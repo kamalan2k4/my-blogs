@@ -4,14 +4,9 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { PostMetadata } from "./PostMetadata";
 
-const fmt = (d: string) => {
-  const t = new Date(d);
-  return isNaN(t.getTime()) ? "" : t.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
-};
-
 /** A post card: a spotlight that follows the cursor, a gradient edge on hover, and its view count. */
 const PostPreview = (props: PostMetadata & { index?: number }) => {
-  const { slug, title, subtitle, date, minutes, index = 0 } = props;
+  const { slug, title, subtitle, minutes, index = 0 } = props;
   const [views, setViews] = useState<number | null>(null);
   const card = useRef<HTMLAnchorElement>(null);
 
@@ -37,8 +32,6 @@ const PostPreview = (props: PostMetadata & { index?: number }) => {
   return (
     <Link ref={card} href={`/posts/${slug}`} onMouseMove={move} className="card reveal group relative flex flex-col rounded-2xl p-5" style={{ animationDelay: `${0.05 * index}s` }}>
       <div className="flex items-center gap-2 text-xs text-white/45">
-        <time dateTime={date}>{fmt(date)}</time>
-        <span aria-hidden>·</span>
         <span>{minutes} min read</span>
       </div>
       <h3 className="mt-2 text-lg font-bold leading-snug text-white transition group-hover:text-lime-300">{title}</h3>
