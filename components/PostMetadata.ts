@@ -3,4 +3,6 @@ export interface PostMetadata {
   date: string;
   subtitle: string;
   slug: string;
+  /** Estimated reading time at ~220 words a minute. */
+  minutes: number;
 }

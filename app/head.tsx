@@ -1,9 +1,10 @@
 export default function Head() {
   return (
     <>
-      <title>kamal's Blog</title>
+      <title>kamal&apos;s Blog</title>
       <meta content="width=device-width, initial-scale=1" name="viewport" />
-      <link rel="icon"  className="rounded-full" href="/profile.jpg" />
+      <meta name="description" content="Kamal's tech blog: coding stories, deep dives and the occasional TLE tragedy." />
+      <link rel="icon" href="/profile.jpg" />
     </>
   );
 }
